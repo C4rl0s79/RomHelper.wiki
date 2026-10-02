@@ -27,6 +27,13 @@ The program is portable — everything it needs is kept in its own folder.
 | `_priorytet.txt` | Order of DATs of one platform **inside a single folder** (set in the dependencies window). |
 | `cues\` | Redump cue sheet packs for **Rebuild CHD from cue** (may stay zipped). |
 
+## In ToSort
+
+| Folder | Content |
+|---|---|
+| `cues\` | **Protected cue library** — Redump cue-sheet packs (zipped) and loose `.cue` files. Fixes copy from it; nothing in it is ever moved or deleted. |
+| `translated\<system>\` | Originals replaced by fan translations. |
+
 ## In the ROM folder
 
 | File | Content |

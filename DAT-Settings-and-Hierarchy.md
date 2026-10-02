@@ -8,7 +8,7 @@ Settings cascade from general to specific: **global → folder → DAT**. A more
 
 | Setting | Meaning |
 |---|---|
-| **Storage format** | *keep as is*, *AUTO by system* (disc → CHD, GameCube/Wii → RVZ, cartridge → ZIP), *extracted*, *ZIP*, *7z*, *CHD*, *RVZ*. See [[Core Concepts|Core-Concepts]]. |
+| **Storage format** | *keep as is*, *AUTO by system* (disc → CHD, GameCube/Wii → RVZ, cartridge → ZIP; with a RomVault JSON sidecar: Redump → CHD/ISO, No-Intro → ZIP), *extracted*, *ZIP*, *7z*, *CHD*, *RVZ*. See [[Core Concepts|Core-Concepts]]. |
 | **Folder names per system** | *from DAT* (the DAT header name, e.g. `Sony - PlayStation 2`) or *EmulationStation* (`ps2`, `psx`, `dreamcast`…). The DAT's group folder is always kept: `ROM folder\ROMS\ps2`. |
 | **Separate rom_root** | Build these DATs under a different base folder instead of the main ROM folder. Leave empty for the main one. |
 | **multi-file games in a per-game subfolder** | bin/cue and gdi games get their own folder. Single-file games are always flat. |
@@ -58,9 +58,9 @@ Recommended order: the **complete** sets first (e.g. full Redump/No-Intro in `RO
 
 ### Dependencies window
 
-**⚙ DAT dependencies (parent/child)…** shows all DATs grouped by **platform**. Linking only happens inside one platform. In this window you can:
+**⚙ DAT dependencies (parent/child)…** shows all DATs grouped by **platform**. Which file is physical and which is a link is decided by the folder order and identical content (see above), not by the platform. In this window you can:
 - **⭐ Set as parent** — choose which DAT comes first when several DATs of one platform sit in the **same** folder (saved in `_priorytet.txt`); across folders, the folder order decides;
-- **🔗 Pin to platform…** — attach a DAT whose name does not reveal its platform (e.g. *FinalBurn Neo - SNES Games* → *Nintendo - Super Nintendo*) so it links to that platform's files and inherits its format;
+- **🔗 Pin to platform…** — attach a DAT whose name does not reveal its platform (e.g. *FinalBurn Neo - SNES Games* → *Nintendo - Super Nintendo*) so it is grouped with that platform and inherits its storage format;
 - **✂ Unpin** — give it back its own platform;
 - **📁 Change target folder…** — where the DAT's files physically land.
 

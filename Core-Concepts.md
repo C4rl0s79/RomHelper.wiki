@@ -27,6 +27,10 @@ DAT folder                         ROM folder
 
 You can have several ToSort folders (right-click the ToSort entry in the tree → *Add another ToSort folder…*). ROM Helper never empties ToSort on its own. The only exceptions are files whose verified identical copy is already in place (option **delete ToSort files already in place**) and leftovers of a finished conversion.
 
+**`ToSort\cues` is a protected cue library.** Put Redump cue-sheet packs (zipped or loose `.cue`) there. A fix **copies** a cue sheet from it when a game needs one (for example a lone `.bin` without its `.cue`), but never moves, repacks or deletes anything in that folder.
+
+**Front-end files are not games.** Media folders and files of RetroBat/EmulationStation (`images`, `videos`, `manuals`, `snap`, `wheel`, `gamelist.xml`…) are recognized and left alone. They are never converted or sent to ToSort.
+
 ## The index
 
 ROM Helper keeps a local database (`chd_buddy_index.sqlite3`, next to the exe) with the size, date and checksums (CRC32, MD5, SHA-1) of every file it has seen, including the members of ZIP/7z archives and the data checksum inside each CHD.
@@ -54,7 +58,7 @@ Use **Show:** above the game list to filter by these states, and **Sort games:**
 When several DATs contain the same game — for example a full Redump PS2 set, a No-Intro set and a 1G1R selection — ROM Helper stores the file **once** and gives the other DATs **hardlinks**.
 
 - **Which copy is physical** is decided by the order of your DAT folders: the **highest folder in the tree that has the game** keeps the real file, and lower folders link to it. With `ROMS` → `No-Intro` → `1G1R`, a game that is in ROMS lives in ROMS. A game missing from ROMS lives physically in No-Intro, and 1G1R links to it.
-- Linking happens **within one platform**. Identical data used by two different systems stays physical in both.
+- What counts is **identical content** (the checksums), not the DAT or system name. For example, an Xbox 360 game listed by a RetroBat folder DAT and the same game in your Redump set become one file plus a hardlink. Identical files inside one folder, or even inside one DAT, are linked as well.
 - **Hardlinks** look like normal files to every emulator and front-end. They need no administrator rights and work on NAS shares. They only work **within one drive / network share**, so keep the whole ROM folder on one volume. If a link cannot be created, nothing is copied and that spot stays empty.
 - A folder can opt out with **always physical copies** in its folder settings.
 
@@ -63,9 +67,9 @@ When several DATs contain the same game — for example a full Redump PS2 set, a
 | Format | Use |
 |---|---|
 | **keep as is** | No conversion. |
-| **AUTO by system** | disc → **CHD**, GameCube/Wii → **RVZ**, cartridge → **ZIP**. Systems whose emulators cannot read CHD or ZIP (Xbox, Xbox 360, PS3) stay as they are. |
+| **AUTO by system** | disc → **CHD**, GameCube/Wii → **RVZ**, cartridge → **ZIP**. Systems whose emulators cannot read CHD or ZIP (Xbox, Xbox 360, PS3) stay as they are. If a DAT comes with a RomVault **JSON sidecar**, its group decides: **Redump** → CHD (or ISO where CHD is not supported), **No-Intro** → ZIP. When the same disc exists in a Redump set (as CHD) and a No-Intro set, the No-Intro entry links to the CHD instead of storing a second copy as ZIP. |
 | **extracted** | Loose files, multi-file games in a per-game subfolder. |
-| **ZIP** / **7z** | One archive per game. |
+| **ZIP** / **7z** | One archive per game. ZIPs are always written as **TorrentZip**: the same content always produces the very same bytes, identical to RomVault's output. That lets the same ZIP in two DATs be stored once and hardlinked. |
 | **CHD** | Disc systems (needs chdman). |
 | **RVZ** | GameCube / Wii (needs DolphinTool). |
 
@@ -81,3 +85,5 @@ For arcade DATs with parent/clone information (FinalBurn Neo, MAME), you choose 
 - **merged** — clones are stored inside the parent's ZIP.
 
 BIOS sets are always kept as separate ZIPs.
+
+**CHD disks in arcade DATs** (`<disk>` entries, e.g. MAME / Naomi, Arcade1TB-style sets) are matched by the SHA-1 stored in the CHD header. A disk named like its game is stored as `<game>.chd`; otherwise it goes into the game's folder: `<set>\<disk>.chd`.

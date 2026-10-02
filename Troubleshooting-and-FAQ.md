@@ -25,15 +25,21 @@ Do not apply it. Check what changed: folder naming (DAT names vs EmulationStatio
 Hardlinks only work **within the same drive or network share**. Keep the whole ROM folder on one volume. If a lower-priority DAT's folder is on a different drive, the link cannot be made and nothing is copied. Administrator rights are not needed for hardlinks.
 
 ### Why are some games still physical copies in two places?
-- The two DATs belong to **different platforms**. Linking only happens within one platform — use **🔗 Pin to platform** if a DAT's name hides its platform.
+- The two copies are on **different drives or shares** — hardlinks only work within one volume.
 - The lower folder has **always physical copies** set.
 - The copies were made before linking was enabled. Tick **confirmed copies → hardlinks** and run a fix.
 
 ### Emulator says "Failed to inflate" for a ZIP
-The ZIP uses a compression method the emulator cannot read (e.g. ZSTD). ROM Helper marks such ZIPs as *to fix*. Run a fix with **convert to target format** to repack them to Deflate.
+The ZIP uses a compression method the emulator cannot read (e.g. ZSTD). ROM Helper marks such ZIPs as *to fix*, and the next fix repacks them in place as TorrentZip (Deflate) in stage 2.
 
 ### A PS2 (or other) game shows 🧩
 Its CHD has the correct data but the wrong container type (e.g. a DVD game packed as CD). The fix (stage 2) rebuilds it; *Find fixes* lists it as a rebuild.
+
+### The fix wants to repack many ZIPs I already had
+Since version 0.6.95 every ZIP is stored as a **TorrentZip** (byte-identical to RomVault). ZIPs from other tools are repacked once, in stage 2 of the fix. After that, identical ZIPs in different sets can share one file.
+
+### A lone .bin has no .cue
+Put Redump cue-sheet packs (zipped is fine) into `ToSort\cues`. Fixes copy the matching cue sheet from there, and the library itself is never touched.
 
 ### Some games are "incomplete" (◐)
 Some files of those games are missing everywhere. By default, incomplete games are not built, so shared tracks don't clutter many sets. Tick **build incomplete games too** if you want them anyway.

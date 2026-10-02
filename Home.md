@@ -32,7 +32,7 @@ ROM Helper **does not include** the tools below — it calls them. Install them 
 - **Scans** your collection once and remembers every checksum in a local index — later scans only read new or changed files.
 - **Matches** files against your DATs and shows, per DAT and per game, what is complete, what needs fixing and what is missing.
 - **Plans fixes** (a preview that changes nothing) and then **applies** them: renames, moves, extracts from archives, links duplicates, converts to the target format and rebuilds broken CHDs.
-- **Converts** safely: cartridge → ZIP, disc → CHD, GameCube/Wii → RVZ. Every conversion is verified before the source is removed.
+- **Converts** safely: cartridge → ZIP, disc → CHD, GameCube/Wii → RVZ. Every conversion is verified before the source is removed. ZIPs are written as **TorrentZip**, byte-identical to RomVault.
 - **Keeps one physical copy per game.** Other DATs that contain the same game (e.g. a 1G1R set next to a full Redump set) get hardlinks.
 - **Works well on a NAS**, even one reached over the internet: after the first scan, planning uses the local index instead of the network.
 - **Extras:** fan-translation swapping, updating a game to a newer dump, arcade set formats (split / non-merged / merged), box-art icons and `.lnk` shortcuts, BIOS installer, emulator updater.

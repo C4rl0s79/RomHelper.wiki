@@ -51,7 +51,11 @@ The RAM disk is created and **formatted automatically** when the program starts.
 
 Changes apply from the next conversion. Existing files are not recompressed.
 
-**ZIP compatibility:** ROM Helper writes ZIPs with **Deflate**, which every emulator can read. ZIPs using other methods (e.g. ZSTD, which many emulators reject with *"Failed to inflate"*) are detected during the scan and shown as *to fix*. With *convert to target format*, the fix repacks them to Deflate.
+**ZIPs are written as TorrentZip.** ROM Helper writes every ZIP with Deflate in the **TorrentZip** layout, byte-identical to RomVault/TrrntZip. Every emulator can read it, and identical content always gives an identical file, which is what makes hardlink deduplication of ZIPs possible. For exact compatibility, ROM Helper ships the classic zlib library (`chd_zlib1.dll`) inside the exe.
+
+During the scan, ZIPs that use an incompatible method (e.g. ZSTD, which many emulators reject with *"Failed to inflate"*) or that are not TorrentZips are marked *to fix*. The fix repacks them in place in **stage 2**, and hardlinks to them are kept. ZIPs whose checksum is itself listed in a DAT (dir2dat-style sets) are left untouched.
+
+**RVZ** uses the compression settings stated in the DAT's name when it has them (e.g. `zstd-19-128k`), so the files match that DAT bit for bit.
 
 ## Tips
 
